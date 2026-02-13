@@ -1,6 +1,11 @@
 # Используем официальный Node.js образ для сборки
 FROM node:18-alpine AS builder
 
+ARG REACT_APP_API_URL
+ARG REACT_APP_USE_MOCKS
+
+ENV REACT_APP_API_URL=$REACT_APP_API_URL
+ENV REACT_APP_USE_MOCKS=$REACT_APP_USE_MOCKS
 # Устанавливаем рабочую директорию
 WORKDIR /app
 
@@ -8,7 +13,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Устанавливаем зависимости
-RUN npm ci --only=production
+RUN npm ci
 
 # Копируем исходный код
 COPY . .

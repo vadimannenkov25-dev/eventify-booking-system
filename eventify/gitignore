@@ -1,0 +1,26 @@
+# Docker
+.env
+*.env.local
+
+# Java
+backend/.gradle/
+backend/build/
+backend/.idea/
+
+# Node.js
+frontend/node_modules/
+frontend/.env.local
+frontend/build/
+
+# Database
+*.db
+*.sqlite3
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# System
+.DS_Store
+Thumbs.db
